@@ -1,0 +1,17 @@
+{
+ "format": "xlndr-app/v1",
+ "app": "the",
+ "nom": "Minuteur à thé",
+ "version": "0.1.0",
+ "adresse": "xlndr.github.io",
+ "origines": [
+  "https://xlndr.github.io"
+ ],
+ "accent": "#e8d9b5",
+ "consentement": 1,
+ "local": true,
+ "legal": "modele",
+ "hebergeur": "github",
+ "options": [],
+ "exceptions": []
+}
