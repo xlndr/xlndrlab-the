@@ -22,6 +22,14 @@ body.done{background:#9b2f1f;animation:b 1s infinite}@keyframes b{50%{background
 <div id="grid"></div>
 <div id="more"><input id="c" aria-label="Durée en minutes" type="number" inputmode="numeric" min="1" placeholder="minutes"><button id="go">Go</button></div>
 <div id="run"><div id="name"></div><div id="t" role="timer" aria-live="off">0:00</div><button id="stop">Stop</button></div>
+<p class="xs-pied" style="text-align:center;font-size:.8rem;opacity:.7;margin:10px 0"><a href="legal.html" style="color:inherit">Mentions légales</a> · <button data-xs="choix" style="all:unset;cursor:pointer;text-decoration:underline">Mes choix</button></p>
+<!-- socle:scripts:debut -->
+<script src="kit/modules/xlndr-labo.js?v=af93bab4" data-app="the" defer></script>
+<script src="kit/modules/xlndr-consent.js?v=265dfb94" data-app="the" data-v="1" defer></script>
+<script src="kit/modules/xlndr-install.js?v=583f320a" data-app="the" defer></script>
+<script src="kit/modules/xlndr-socle.js?v=12abb353" data-app="the" data-nom="Minuteur à thé" data-accent="#e8d9b5" defer></script>
+<!-- socle:scripts:fin -->
+<script src="mesure.js" defer></script>
 <script>
 const P=[["Thé vert",120],["Thé noir",180],["Infusion",300],["Rooibos",420],["Oolong",240],["Œuf dur",360]];
 const g=document.getElementById('grid'),$=id=>document.getElementById(id);
@@ -43,7 +51,7 @@ let ac;function beep(f,d){try{ac=ac||new (window.AudioContext||webkitAudioContex
 $('stop').onclick=()=>{clearInterval(tick);clearInterval(ring);localStorage.end=0;end=0;try{lock&&lock.release()}catch(e){}
  document.body.classList.remove('on','done');$('stop').textContent='Stop'};
 document.addEventListener('visibilitychange',()=>{if(end>Date.now()&&!document.hidden)run()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+
 const q=Math.min(+new URLSearchParams(location.search).get('t'),21600);
 if(q>0){history.replaceState(0,'','./');start(q,'Minuteur '+Math.round(q/6)/10+' min')}else if(end>0)run();
 </script></body></html>
