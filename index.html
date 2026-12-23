@@ -36,12 +36,14 @@ button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--encre)}
 <div id="other"></div>
 <div id="more"><input id="c" aria-label="Durée en minutes" type="number" inputmode="numeric" min="1" placeholder="minutes"><button id="go">Go</button></div>
 <div id="run"><div id="name"></div><div id="t" role="timer" aria-live="off">0:00</div><button id="stop">Stop</button></div>
-<p class="xs-pied" style="text-align:center;font-size:.8rem;opacity:.7;margin:10px 0"><a href="legal.html" style="color:inherit">Mentions légales</a> · <button data-xs="choix" style="all:unset;cursor:pointer;text-decoration:underline">Mes choix</button></p>
+<p class="xs-pied" style="text-align:center;font-size:.8rem;opacity:.7;margin:10px 0"><a href="legal.html" style="color:inherit">Mentions légales</a> · <button data-xs="choix" style="all:unset;cursor:pointer;text-decoration:underline">Mes choix</button> · <button data-xs="nouveautes" style="all:unset;cursor:pointer;text-decoration:underline">Quoi de neuf ?</button></p>
 <!-- socle:scripts:debut -->
 <script src="kit/modules/xlndr-labo.js?v=af93bab4" data-app="the" defer></script>
 <script src="kit/modules/xlndr-consent.js?v=265dfb94" data-app="the" data-v="1" defer></script>
 <script src="kit/modules/xlndr-install.js?v=583f320a" data-app="the" defer></script>
-<script src="kit/modules/xlndr-socle.js?v=12abb353" data-app="the" data-nom="Minuteur à thé" data-accent="#e8d9b5" defer></script>
+<script src="kit/nouveautes.js?v=474992de" defer></script>
+<script src="kit/modules/xlndr-nouveautes.js?v=242d730b" data-app="the" defer></script>
+<script src="kit/modules/xlndr-socle.js?v=5c64e364" data-app="the" data-nom="Minuteur à thé" data-accent="#e8d9b5" defer></script>
 <!-- socle:scripts:fin -->
 <script src="mesure.js" defer></script>
 <script>

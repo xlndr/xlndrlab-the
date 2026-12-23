@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "the",
  "nom": "Minuteur à thé",
- "version": "0.1.1",
+ "version": "0.1.2",
  "adresse": "xlndr.github.io",
  "origines": [
   "https://xlndr.github.io"
@@ -12,6 +12,24 @@
  "local": true,
  "legal": "modele",
  "hebergeur": "github",
- "options": [],
- "exceptions": []
+ "options": [
+  "nouveautes"
+ ],
+ "nouveautes": [
+  [
+   "2026-12-23",
+   "🆕",
+   "Ce panneau « Quoi de neuf ? » : retrouve ici les nouveautés de l'app."
+  ]
+ ],
+ "exceptions": [],
+ "lab": {
+  "url": "https://xlndr.github.io/xlndrlab-the/",
+  "texte": "2, 3, 4 ou 5 minutes d'un appui, ça sonne.",
+  "cat": [
+   "lifestyle"
+  ],
+  "util": "utile",
+  "icone": "img/the.png"
+ }
 }
