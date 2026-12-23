@@ -1,6 +1,6 @@
 {
  "format": "xlndr-socle-pose/v1",
- "version": "1.3.3",
+ "version": "1.4.1",
  "fichiers": {
   "kit/VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
   "kit/LISEZMOI.md": "9bd78bd5ec825c3c0ddc853a8c2d434b8d4252c5425ac2b3d316d4c42339020c",
@@ -18,7 +18,8 @@
   "kit/modules/xlndr-labo.js": "af93bab463367b35ddcf749f448a790147bb30924df572b89a8f0372eeb37daf",
   "kit/modules/xlndr-consent.js": "265dfb94f4e0b08b891480dddda47b46b50749127ff24834c8f5695836fbf941",
   "kit/modules/xlndr-install.js": "583f320afb64ec34ddcdb5adab657fe09538c5fb48cbee9971c0453bd0821499",
-  "kit/modules/xlndr-socle.js": "12abb353e7ac3cae67d462d773fea63d769e9ca3190ff565f6b2df2dd39b7854",
+  "kit/modules/xlndr-nouveautes.js": "242d730b15b2cec70aa72290bdf832d271c60af4b8a85dae2047cad34932f5ba",
+  "kit/modules/xlndr-socle.js": "5c64e364b30a319b112768f28974f4ef9a0c278fe2a53d0b04eacd53c1aa9442",
   "kit/sw-socle.js": "f3ddbbad60aae812e4722426c998af633f570e5cb3aa1fadaf9679ad25d062af"
  },
  "pieces": {
@@ -84,6 +85,18 @@
    "option": false,
    "posee": true
   },
+  "nouveautes": {
+   "nom": "Quoi de neuf",
+   "option": true,
+   "fichiers": [
+    "kit/modules/xlndr-nouveautes.js"
+   ],
+   "genere": [
+    "kit/nouveautes.js"
+   ],
+   "ancre": "data-xs=\"nouveautes\"|XlndrNouveautes.ouvrir(",
+   "posee": true
+  },
   "branchement": {
    "nom": "Branchement automatique",
    "fichiers": [
@@ -112,7 +125,7 @@
    "posee": false
   }
  },
- "balises": "<script src=\"kit/modules/xlndr-labo.js?v=af93bab4\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-consent.js?v=265dfb94\" data-app=\"the\" data-v=\"1\" defer></script>\n<script src=\"kit/modules/xlndr-install.js?v=583f320a\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-socle.js?v=12abb353\" data-app=\"the\" data-nom=\"Minuteur à thé\" data-accent=\"#e8d9b5\" defer></script>",
+ "balises": "<script src=\"kit/modules/xlndr-labo.js?v=af93bab4\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-consent.js?v=265dfb94\" data-app=\"the\" data-v=\"1\" defer></script>\n<script src=\"kit/modules/xlndr-install.js?v=583f320a\" data-app=\"the\" defer></script>\n<script src=\"kit/nouveautes.js?v=474992de\" defer></script>\n<script src=\"kit/modules/xlndr-nouveautes.js?v=242d730b\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-socle.js?v=5c64e364\" data-app=\"the\" data-nom=\"Minuteur à thé\" data-accent=\"#e8d9b5\" defer></script>",
  "autres": [
   "Bestiole Focus",
   "Bingo famille",

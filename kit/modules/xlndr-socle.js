@@ -1,6 +1,6 @@
 /* xlndr lab · socle · branchement automatique v1.1.0 (identique dans chaque app). Une app n'écrit plus ce code elle-même.
  * Posé par l'outil du socle, en dernier : <script src="kit/modules/xlndr-socle.js" data-app="feuille-de-score" data-nom="Feuille de score" data-accent="#ffb703" defer></script>
- * Dans la page, un bouton suffit : data-xs="compte" | "pixous" | "themes" | "choix". Il reste caché si la pièce manque.
+ * Dans la page, un bouton suffit : data-xs="compte" | "pixous" | "themes" | "choix" | "nouveautes". Il reste caché si la pièce manque.
  * Fait tout seul : compte, pixous et droits, thèmes possédés ou prêtés, achat d'un thème en pixous, hors ligne.
  * Évènements pour l'app : « xs-droits » (quelque chose a changé, redessiner) ; « xs-achat » { objet, nom, prix } (rien à vendre en pixous : l'app montre sa fenêtre de mesure). */
 (function () {
@@ -16,10 +16,11 @@
   }
   function change() { themes(); dire('xs-droits'); }
   function demarrer() {
-    var actions = { compte: window.XlndrCompte && XlndrCompte.ouvrir, themes: K() && K().ouvrirSelecteur, choix: window.XlndrConsent && XlndrConsent.ouvrir };
+    var actions = { compte: window.XlndrCompte && XlndrCompte.ouvrir, themes: K() && K().ouvrirSelecteur, choix: window.XlndrConsent && XlndrConsent.ouvrir, nouveautes: window.XlndrNouveautes && XlndrNouveautes.ouvrir };
     Array.prototype.forEach.call(document.querySelectorAll('[data-xs]'), function (b) {
       var quoi = b.getAttribute('data-xs');
       if (quoi === 'pixous') { if (P()) P().badge(b); else b.hidden = true; return; }
+      if (quoi === 'nouveautes' && actions[quoi]) XlndrNouveautes.badge(b);
       b.hidden = !actions[quoi];
     });
     // Un seul écouteur : un bouton dessiné plus tard par l'app marche aussi.
