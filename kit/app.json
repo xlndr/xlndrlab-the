@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "the",
  "nom": "Minuteur à thé",
- "version": "0.1.0",
+ "version": "0.1.1",
  "adresse": "xlndr.github.io",
  "origines": [
   "https://xlndr.github.io"
