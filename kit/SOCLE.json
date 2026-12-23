@@ -1,6 +1,6 @@
 {
  "format": "xlndr-socle-pose/v1",
- "version": "1.3.2",
+ "version": "1.3.3",
  "fichiers": {
   "kit/VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
   "kit/LISEZMOI.md": "9bd78bd5ec825c3c0ddc853a8c2d434b8d4252c5425ac2b3d316d4c42339020c",
