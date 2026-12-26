@@ -71,4 +71,4 @@ document.addEventListener('visibilitychange',()=>{if(end>Date.now()&&!document.h
 
 const q=Math.min(+new URLSearchParams(location.search).get('t'),21600);
 if(q>0){history.replaceState(0,'','./');start(q,'Minuteur '+Math.round(q/6)/10+' min')}else if(end>0)run();
-</script><script src="thes.js"></script></body></html>
+</script><script src="thes.js"></script><script src="voix.js"></script></body></html>
