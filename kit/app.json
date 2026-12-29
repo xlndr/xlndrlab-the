@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "the",
  "nom": "Minuteur à thé",
- "version": "0.1.2",
+ "version": "0.1.6",
  "adresse": "xlndr.github.io",
  "origines": [
   "https://xlndr.github.io"
@@ -13,9 +13,15 @@
  "legal": "modele",
  "hebergeur": "github",
  "options": [
-  "nouveautes"
+  "nouveautes",
+  "signalement"
  ],
  "nouveautes": [
+  [
+   "2026-12-28",
+   "📱",
+   "Un souci sur iPhone ? Le bouton « Ça marche pas sur mon iPhone » te mène à la page d'avis (rien n'est envoyé depuis l'app)."
+  ],
   [
    "2026-12-23",
    "🆕",

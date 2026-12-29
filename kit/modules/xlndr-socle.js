@@ -1,6 +1,6 @@
-/* xlndr lab · socle · branchement automatique v1.1.0 (identique dans chaque app). Une app n'écrit plus ce code elle-même.
+/* xlndr lab · socle · branchement automatique v1.4.0 (identique dans chaque app). Une app n'écrit plus ce code elle-même.
  * Posé par l'outil du socle, en dernier : <script src="kit/modules/xlndr-socle.js" data-app="feuille-de-score" data-nom="Feuille de score" data-accent="#ffb703" defer></script>
- * Dans la page, un bouton suffit : data-xs="compte" | "pixous" | "themes" | "choix" | "nouveautes". Il reste caché si la pièce manque.
+ * Dans la page, un bouton suffit : data-xs="compte" | "pixous" | "themes" | "choix" | "mesure" | "nouveautes" | "boutique" | "signaler". Il reste caché si la pièce manque.
  * Fait tout seul : compte, pixous et droits, thèmes possédés ou prêtés, achat d'un thème en pixous, hors ligne.
  * Évènements pour l'app : « xs-droits » (quelque chose a changé, redessiner) ; « xs-achat » { objet, nom, prix } (rien à vendre en pixous : l'app montre sa fenêtre de mesure). */
 (function () {
@@ -16,16 +16,17 @@
   }
   function change() { themes(); dire('xs-droits'); }
   function demarrer() {
-    var actions = { compte: window.XlndrCompte && XlndrCompte.ouvrir, themes: K() && K().ouvrirSelecteur, choix: window.XlndrConsent && XlndrConsent.ouvrir, nouveautes: window.XlndrNouveautes && XlndrNouveautes.ouvrir };
+    var actions = { compte: window.XlndrCompte && XlndrCompte.ouvrir, themes: K() && K().ouvrirSelecteur, choix: window.XlndrConsent && XlndrConsent.ouvrir, mesure: window.XlndrN1 && XlndrN1.ouvrir, nouveautes: window.XlndrNouveautes && XlndrNouveautes.ouvrir, boutique: window.XlndrBoutique && XlndrBoutique.ouvrir, signaler: window.XlndrSignal && XlndrSignal.ouvrir };
     Array.prototype.forEach.call(document.querySelectorAll('[data-xs]'), function (b) {
       var quoi = b.getAttribute('data-xs');
       if (quoi === 'pixous') { if (P()) P().badge(b); else b.hidden = true; return; }
       if (quoi === 'nouveautes' && actions[quoi]) XlndrNouveautes.badge(b);
-      b.hidden = !actions[quoi];
+      b.hidden = !actions[quoi] || (quoi === 'signaler' && !XlndrSignal.ios() && !b.hasAttribute('data-xs-tous')); // « Ça marche pas sur mon iPhone » : seulement sur iPhone/iPad
+      if (b.hidden) b.style.display = 'none'; // un style « all: unset » sur le bouton l'emporterait sur hidden : bouton visible mais mort
     });
     // Un seul écouteur : un bouton dessiné plus tard par l'app marche aussi.
-    document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-xs]'), f = b && actions[b.getAttribute('data-xs')]; if (f) f(); });
-    if (window.XlndrCompte) XlndrCompte.init({ app: APP, nom: NOM, accent: D.accent, onChange: change });
+    document.addEventListener('click', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-xs]'), q = b && b.getAttribute('data-xs'), f = b && actions[q]; if (q === 'signaler' && f && !XlndrSignal.ios() && !b.hasAttribute('data-xs-tous')) { b.hidden = true; b.style.display = 'none'; return; } if (f) f(); });
+    if (window.XlndrCompte) XlndrCompte.init({ app: APP, nom: NOM, accent: D.accent, sans: D.sans, onChange: change });
     if (P()) P().init({ app: APP, nom: NOM, onChange: change });
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
   }
