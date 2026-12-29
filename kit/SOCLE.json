@@ -1,13 +1,13 @@
 {
  "format": "xlndr-socle-pose/v1",
- "version": "1.4.1",
+ "version": "1.15.1",
  "fichiers": {
   "kit/VERSION": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
-  "kit/LISEZMOI.md": "9bd78bd5ec825c3c0ddc853a8c2d434b8d4252c5425ac2b3d316d4c42339020c",
+  "kit/LISEZMOI.md": "853d114faabe7261845746909ca7cc34f3ae08b0f0242c0f91f4b53fc10e1895",
   "kit/legal.css": "563a7957f5d5c14ea3c4318c05de98bd0d3806650784fa0c77e3dd064b112c04",
   "kit/outils/index-themes.js": "dab9bd170397ff5a81c59d0319891a02f5313b63cb7607a8839f10abdf6bd99a",
   "kit/outils/droits.js": "33c124102d8a3f8bb5f16ba03d2609a1d2267038f4f1b0f122e0a81789741e71",
-  "kit/outils/heritage.js": "007a3b03c270c37918a8ef876110d530d1a07af2d38c1aa5bcb7c4cac85a38eb",
+  "kit/outils/heritage.js": "62b370835cffdcdd6f99a546fb7d1307f734cc8aff8ad9fd488d331a1db17824",
   "kit/outils/voie.js": "e48847479d782130e2308b884d281b4e8939bf310e8039438a137206c1073a3b",
   "kit/themes/noel/theme.json": "59e7151b207b60f3864f680500ef8d962f696b060c9a443654ef9cb3d2163f59",
   "kit/themes/noel/theme.css": "d2f709ef4e2cd20beb9ba429d8a65d263763676e1cbc4a8c7d19a11f0f532391",
@@ -15,12 +15,12 @@
   "kit/themes/pastel/theme.css": "ada34951e351e7537570c095e310768f9b2ece9ae9893342f2d596883ec8e5bc",
   "kit/themes/game-boy/theme.json": "2d28ac2864202a1256e62ac15b9d8bfbf8891565ca99fa26ea8286ba96bea765",
   "kit/themes/game-boy/theme.css": "cda38630d1433224147e5980675dc955ef071c037ce32fd9b392c2318d6fef85",
-  "kit/modules/xlndr-labo.js": "af93bab463367b35ddcf749f448a790147bb30924df572b89a8f0372eeb37daf",
-  "kit/modules/xlndr-consent.js": "265dfb94f4e0b08b891480dddda47b46b50749127ff24834c8f5695836fbf941",
-  "kit/modules/xlndr-install.js": "583f320afb64ec34ddcdb5adab657fe09538c5fb48cbee9971c0453bd0821499",
+  "kit/modules/xlndr-labo.js": "84f8bf19d77a11a295a50b59e59fb65decebfd772671db5a4a2b230eb4012e4d",
+  "kit/modules/xlndr-install.js": "de43ff9e3c84071dd1be989268c24c307b1dc8fa89ae18bc9b3931fd07d6fdcf",
   "kit/modules/xlndr-nouveautes.js": "242d730b15b2cec70aa72290bdf832d271c60af4b8a85dae2047cad34932f5ba",
-  "kit/modules/xlndr-socle.js": "5c64e364b30a319b112768f28974f4ef9a0c278fe2a53d0b04eacd53c1aa9442",
-  "kit/sw-socle.js": "f3ddbbad60aae812e4722426c998af633f570e5cb3aa1fadaf9679ad25d062af"
+  "kit/modules/xlndr-signal.js": "af685eccbe939e84669ee28677331cca38c628678f9cb1c513edf466a683c846",
+  "kit/modules/xlndr-socle.js": "b68877920ddc2f5445002c0b2997bb0d5fe7eb571ea6726b2ab9d2b0c693210c",
+  "kit/sw-socle.js": "b52e75f7da68e036ed6f4a43c099a40494c8a044c6a7f05df05664c6d4d96ab5"
  },
  "pieces": {
   "themes": {
@@ -73,8 +73,26 @@
     "kit/modules/xlndr-consent.js"
    ],
    "ancre": "XlndrConsent.ouvrir(|data-xs=\"choix\"",
-   "option": false,
-   "posee": true
+   "option": true,
+   "posee": false
+  },
+  "bandeau": {
+   "nom": "Bandeau « Mesure anonyme »",
+   "option": true,
+   "fichiers": [
+    "kit/modules/xlndr-n1.js"
+   ],
+   "ancre": "data-xs=\"mesure\"|XlndrN1.ouvrir(",
+   "posee": false
+  },
+  "progression": {
+   "nom": "Progression gardée avec le compte",
+   "option": true,
+   "fichiers": [
+    "kit/modules/xlndr-progression.js"
+   ],
+   "ancre": "XlndrProgression.suivre(",
+   "posee": false
   },
   "installation": {
    "nom": "Installation sur iPhone",
@@ -84,6 +102,15 @@
    "ancre": "",
    "option": false,
    "posee": true
+  },
+  "boutique": {
+   "nom": "Boutique",
+   "option": true,
+   "fichiers": [
+    "kit/modules/xlndr-boutique.js"
+   ],
+   "ancre": "data-xs=\"boutique\"|XlndrBoutique.ouvrir(",
+   "posee": false
   },
   "nouveautes": {
    "nom": "Quoi de neuf",
@@ -95,6 +122,15 @@
     "kit/nouveautes.js"
    ],
    "ancre": "data-xs=\"nouveautes\"|XlndrNouveautes.ouvrir(",
+   "posee": true
+  },
+  "signalement": {
+   "nom": "Signalement iPhone",
+   "option": true,
+   "fichiers": [
+    "kit/modules/xlndr-signal.js"
+   ],
+   "ancre": "data-xs=\"signaler\"|XlndrSignal.ouvrir(",
    "posee": true
   },
   "branchement": {
@@ -125,7 +161,8 @@
    "posee": false
   }
  },
- "balises": "<script src=\"kit/modules/xlndr-labo.js?v=af93bab4\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-consent.js?v=265dfb94\" data-app=\"the\" data-v=\"1\" defer></script>\n<script src=\"kit/modules/xlndr-install.js?v=583f320a\" data-app=\"the\" defer></script>\n<script src=\"kit/nouveautes.js?v=474992de\" defer></script>\n<script src=\"kit/modules/xlndr-nouveautes.js?v=242d730b\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-socle.js?v=5c64e364\" data-app=\"the\" data-nom=\"Minuteur à thé\" data-accent=\"#e8d9b5\" defer></script>",
+ "balises": "<script src=\"kit/modules/xlndr-labo.js?v=84f8bf19\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-install.js?v=de43ff9e\" data-app=\"the\" defer></script>\n<script src=\"kit/nouveautes.js?v=1ce1273e\" defer></script>\n<script src=\"kit/modules/xlndr-nouveautes.js?v=242d730b\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-signal.js?v=af685ecc\" data-app=\"the\" defer></script>\n<script src=\"kit/modules/xlndr-socle.js?v=b6887792\" data-app=\"the\" data-nom=\"Minuteur à thé\" data-accent=\"#e8d9b5\" defer></script>",
+ "extra": "<p><b>Reconnaissance vocale (facultative)</b> : si tu touches le bouton micro et que tu acceptes, ta voix est transformée en texte par le service vocal de ton navigateur (Google sur Chrome et Android, Apple sur Safari et iPhone), pas par xlndr lab. xlndr lab ne reçoit ni n'enregistre ta voix ni le texte. Ton accord est gardé seulement sur ton téléphone (6 mois) et tu peux le retirer à tout moment avec le lien « Retirer mon accord pour la voix » ; refuser n'empêche pas d'utiliser l'app (recherche tapée ou dictée du clavier).</p>",
  "autres": [
   "Bestiole Focus",
   "Bingo famille",
@@ -137,11 +174,13 @@
   "Échéancier de poche",
   "Excuse de poche",
   "Feuille de score",
+  "Fleurs de Résistance",
   "Gourde pixel",
   "Page liens",
   "Où c’est ?",
   "Party Quest",
   "Potachaz",
-  "Proutcast"
+  "Proutcast",
+  "Sac d’aventurier"
  ]
 }
